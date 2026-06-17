@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Puertos Ethernet — Vincco Zacatecas</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app">
+  <header>
+    <div class="logo">
+      <div class="logo-dot" id="conn-dot"></div>
+      Vincco — Puertos Ethernet
+    </div>
+    <div class="header-meta" id="header-meta">Zacatecas · Cargando...</div>
+  </header>
+
+  <div class="status-bar">
+    <div class="stat-pill"><div class="dot blue"></div><span class="stat-num blue" id="stat-total">—</span><span>Total</span></div>
+    <div class="stat-pill"><div class="dot green"></div><span class="stat-num green" id="stat-on">—</span><span>Habilitados</span></div>
+    <div class="stat-pill"><div class="dot red"></div><span class="stat-num red" id="stat-off">—</span><span>Deshabilitados</span></div>
+    <div style="margin-left:auto;display:flex;gap:8px;flex-wrap:wrap">
+      <div class="chips" id="camp-chips"></div>
+    </div>
+  </div>
+
+  <main>
+    <div class="controls">
+      <div class="search-wrap">
+        <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        <input type="search" id="search" placeholder="Buscar código, ej. CE-PH-05...">
+      </div>
+      <select id="filter-status">
+        <option value="all">Todos los estatus</option>
+        <option value="on">Habilitados</option>
+        <option value="off">Deshabilitados</option>
+      </select>
+      <select id="filter-stack">
+        <option value="all">Todos los switches</option>
+        <option value="unassigned">Sin asignar</option>
+      </select>
+      <button class="btn primary" onclick="openAddModal()">
+        <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+        Agregar puerto
+      </button>
+    </div>
+
+    <div id="results-label" class="results-label"></div>
+    <div id="ports-container"></div>
+  </main>
+</div>
+
+<!-- Modal -->
+<div class="modal-overlay" id="modal">
+  <div class="modal">
+    <div class="modal-header">
+      <span class="modal-title" id="modal-title">Puerto</span>
+      <button class="modal-close" onclick="closeModal()">×</button>
+    </div>
+    <div class="modal-body">
+      <div class="field">
+        <label>Código del puerto</label>
+        <input type="text" id="f-code" placeholder="CE-PH-01" style="text-transform:uppercase">
+      </div>
+      <div class="field">
+        <label>Campaña</label>
+        <select id="f-campaign">
+          <option value="BPO">BPO</option>
+          <option value="SIRIUSXM / BPOAS">SIRIUSXM / BPOAS</option>
+          <option value="Deudas Libres">Deudas Libres</option>
+          <option value="Espacios Libres">Espacios Libres</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Puerto en stack (ej. 2/14)</label>
+        <input type="text" id="f-stack" placeholder="Sin asignar" style="font-family:monospace">
+      </div>
+      <div class="toggle-row">
+        <span class="toggle-label">Habilitado</span>
+        <label class="toggle">
+          <input type="checkbox" id="f-enabled">
+          <div class="toggle-track"></div>
+          <div class="toggle-thumb"></div>
+        </label>
+      </div>
+      <div class="modal-actions">
+        <button class="btn-cancel" onclick="closeModal()">Cancelar</button>
+        <button class="btn-save" onclick="savePort()">Guardar cambios</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>

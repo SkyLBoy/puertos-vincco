@@ -1,0 +1,29 @@
+# Vincco — Puertos Ethernet
+
+App web para gestionar los puertos de red (Ethernet) del CallCenter Vincco en Zacatecas, organizados por campaña (BPO, SIRIUSXM/BPOAS, Deudas Libres, Espacios Libres). 
+Permite buscar, filtrar y editar el estatus de cada puerto y su asignación dentro del stack de switches del Core.
+
+## Características
+
+- Búsqueda en tiempo real por código de puerto
+- Filtros por campaña, estatus (habilitado/deshabilitado) y switch del stack
+- Edición de puertos desde tarjetas individuales
+- Datos sincronizados en la nube vía Firebase Firestore (accesible desde cualquier equipo)
+
+## Estructura del proyecto
+
+```
+vincco-puertos/
+├── index.html                   # Estructura de la app
+├── styles.css                   # Estilos
+├── app.js                       # Lógica de la aplicación
+├── seed-data.js                 # Datos iniciales de los puertos
+├── firebase-config.example.js   # Plantilla de configuración (sin datos reales)
+├── firebase-config.js           # Tu configuración real (NO se sube a git)
+└── .gitignore
+```
+
+## Notas
+
+- La primera vez que se conecta a una base de Firestore vacía, la app carga automáticamente los datos de `seed-data.js`.
+- El campo de stack usa el formato `X/Y` (switch/puerto), por ejemplo `2/14`.
